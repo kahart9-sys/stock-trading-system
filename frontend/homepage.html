@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Stock Trading System</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+
+    <body>
+        <header>
+            <h1>Stock Trading System</h1>
+            <nav>
+                <a href="homepage.html">Market</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="transactions.html">Transactions</a>
+                <a href="cash.html">Cash Account</a>
+                <a href="index.html">Logout</a>
+                <a href="admin.html"
+                    id="admin-nav-link"
+                    hidden
+                >
+                    Admin Console
+            </a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="market-summary">
+                <h2>Market</h2>
+                <p>Market Status: 
+                    <span id="market-status">Checking...</span>
+                </p>
+                <p>Available Cash: 
+                    <span id="homepage-cash-balance">$0.00</span>
+                </p>
+            </section>
+
+            <section class="market-section">
+                <h2>Available Stocks</h2>
+                <table class="stock-table">
+                    <thead>
+                        <tr>
+                            <th>Ticker</th>
+                            <th>Company</th>
+                            <th>Price</th>
+                            <th>Change (%)</th>
+                            <th>Volume</th>
+                            <th>Market Cap</th>
+                            <th>Open</th>
+                            <th>High</th>
+                            <th>Low</th>
+                            <th>Trade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stock-table-body">
+                    </tbody>
+                </table>
+                <!--STOCK PRICE HISTORY CHART-->
+                <div id="stock-chart-section" class="hidden">
+                    <h3 id="stock-chart-title">
+                        Stock Price History
+                    </h3>
+                    <div class="chart-time-filters">
+                        <button
+                            type="button"
+                            class="chart-filter-button"
+                            data-range="1h">
+                            1 Hour
+                        </button>
+                        <button
+                            type="button"
+                            class="chart-filter-button"
+                            data-range="1d">
+                            1 Day
+                        </button>
+                        <button
+                            type="button"
+                            class="chart-filter-button"
+                            data-range="1w">
+                            1 Week
+                        </button>
+                        <button
+                            type="button"
+                            class="chart-filter-button active"
+                            data-range="all">
+                            All History
+                        </button>
+                    </div>
+                    <!-- STOCK PRICE GRAPH -->
+                     <p id="chart-no-data-message" class="hidden">
+                        No price history is available for the selected time range.
+                     </p>
+                    <div class="stock-chart-container">
+                        <canvas id="stock-price-chart"></canvas>
+                    </div>
+                </div>
+                <div id="trade-panel" class="hidden">
+                    <h3 id="trade-title">Trade Stock</h3>
+                    <p>
+                        Stock:
+                        <strong id="trade-stock-name"></strong>
+                    </p>
+                    <p>
+                        Current Price: 
+                        <strong id="trade-stock-price"></strong>
+                    </p>
+                    <form id="trade-form">
+                        <input type="hidden" id="trade-stock-id">
+                        <label for="order-type">Order Type:</label>
+                        <select id="order-type" required>
+                            <option value="buy">Buy</option>
+                            <option value="sell">Sell</option>
+                        </select>
+                        <label for="shares">Number of Shares:</label>
+                        <input
+                            type="number"
+                            id="shares"
+                            min="1"
+                            step="1"
+                            required
+                        >
+                        <p id="trade-total">
+                            Estimated Total: $0.00
+                        </p>
+                        <p id="trade-error" class="error-message"></p>
+                        <button type="submit">
+                            Submit Order
+                        </button>
+                        <button type="button" id="cancel-trade">
+                            Cancel
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+        <div id="order-confirmation-modal" class="order-modal hidden">
+            <div class="order-modal-content">
+                <h2>Order Submitted</h2>
+                <p id="order-confirmation-message"></p>
+                <div class="order-modal-buttons">
+                    <a href="transactions.html"
+                        class="order-modal-link">
+                        View Transactions
+                    </a>
+                    <button
+                         type="button"
+                         id="close-order-modal">
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script src="homepage.js"></script>
+    </body>
+</html>

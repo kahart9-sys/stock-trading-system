@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width", initial-scale="1.0">
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <header>
+            <h1>Stock Trading System</h1>
+            <nav>
+                <a href="homepage.html">Market</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="transactions.html">Transactions</a>
+                <a href="cash.html">Cash Account</a>
+                <a href="index.html">Logout</a>
+                <a href="admin.html"
+                    id="admin-nav-link"
+                    hidden
+                >
+                    Admin Console
+                </a>
+            </nav>
+        </header>
+        <main>
+            <section id="fund-account-section" class="cash-section hidden">
+                <h2>Fund Your Cash Account</h2>
+                <p>
+                    Before you can buy stocks, you must add money to your cash account.
+                </p>
+                <form id="fund-account-form">
+                    <label for="'routing-number">Routing Number:</label>
+                    <input
+                        type="text"
+                        id="routing-number"
+                        inputmode="numeric"
+                        maxlength="9"
+                        pattern="[0-9]{9}"
+                        required
+                        title="Routing number must contain exactly 9 digits."
+                    >
+                <label for="account-number">Bank Account Number:</label>
+                    <input
+                        type="text"
+                        id="account-number"
+                        inputmode="numeric"
+                        minlength="6"
+                        maxlength="17"
+                        pattern="[0-9]{6,17}"
+                        required
+                        title="Account number must contain between 6 and 17 digits."
+                    >
+                <label for="initial-deposit">Deposit Amount:</label>
+                    <input
+                        type="number"
+                        id="initial-deposit"
+                        min="1"
+                        step="0.01"
+                        required
+                    >
+                    <p id="fund-error" class="error-message"></p>
+                    <button type="submit">
+                        Deposit Funds
+                    </button>
+                </form>
+            </section>
+
+            <section id="cash-account-section" class="cash-section hidden">
+                <h2>Cash Account</h2>
+                <div class="balance-box">
+                    <p>Available Cash</p>
+                    <h2 id="cash-balance">$0.00</h2>
+                </div>
+
+                <div class="cash-actions">
+                    <button id="show-deposit">
+                        Deposit
+                    </button>
+                    <button id="show-withdraw">
+                        Withdraw
+                    </button>
+                </div>
+
+                <form id="deposit-form" class="hidden">
+                    <h3>Deposit Funds</h3>
+                    <label for="deposit-amount">
+                        Amount:
+                    </label>
+                    <input
+                        type="number"
+                        id="deposit-amount"
+                        min="1"
+                        step="0.01"
+                        required
+                    >
+                    <button type="submit">
+                        Deposit
+                    </button>
+                    <button type="button" class="cancel-cash-action">
+                        Cancel
+                    </button>
+                </form>
+
+                <form id="withdraw-form" class="hidden">
+                    <h3>Withdraw Funds</h3>
+                    <label for="withdraw-amount">
+                        Amount:
+                    </label>
+                    <input
+                        type="number"
+                        id="withdraw-amount"
+                        min="1"
+                        step="0.01"
+                        required
+                    >
+                    <p id="withdraw-error" class="error-message"></p>
+                    <button type="submit">
+                        Withdraw
+                    </button>
+                    <button type="button class=cancel-cash-withdraw">
+                        Cancel
+                    </button>
+                </form>
+            </section>
+        </main>
+    <script src="cash.js"></script>
+    </body>
+</html>

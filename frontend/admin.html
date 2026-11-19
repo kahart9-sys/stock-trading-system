@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        >
+        <title>Administrator | Stock Trading System</title>
+        <link
+            rel="stylesheet"
+            href="styles.css"
+        >
+    </head>
+    <body>
+        <header>
+            <h1>Stock Trading System</h1>
+             <nav>
+                <a href="homepage.html">Market</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="transactions.html">Transactions</a>
+                <a href="cash.html">Cash Account</a>
+                <a href="index.html">Logout</a>
+                <a href="admin.html"
+                    id="admin-nav-link"
+                    hidden
+                >
+                    Admin Console
+                </a>
+            </nav>
+        </header>
+        <main>
+            <section>
+                <h2>Administrator Dashboard</h2>
+                <p>
+                    Manage stocks and market settings.
+                </p>
+            </section>
+            <section>
+                <h2>Create New Stock</h2>
+                <p>
+                    Add a new stock to the trading system
+                </p>
+                <form id="create-stock-form">
+                    <label for="company-name">
+                        Company Name
+                    </label>
+                    <input
+                        type="text"
+                        id="company-name"
+                        required
+                    >
+                    <label for="ticker">
+                        Stock Ticker:
+                    </label>
+                    <input
+                        type="text"
+                        id="ticker"
+                        maxlength="5"
+                        required
+                    >
+                    <label for="volume">
+                        Volume:
+                    </label>
+                    <input
+                        type="number"
+                        id="volume"
+                        min="1"
+                        required
+                    >
+                    <label for="initial-price">
+                        Initial Price:
+                    </label>
+                    <input
+                        type="number"
+                        id="initial-price"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                    <button type="submit">
+                        Create Stock
+                    </button>
+                </form>
+            </section>
+            <section>
+                <h2>Delete Stock</h2>
+                <p>
+                    Remove a stock from the trading system.
+                    Stocks with existing orders or portfolio
+                    holdings cannot be deleted.
+                </p>
+                <form id="delete-stock-form">
+                    <label for="delete-stock-select">
+                        Select Stock:
+                    </label>
+                    <select
+                        id="delete-stock-select"
+                        required
+                    >
+                        <option value="">
+                            Select a stock
+                        </option>
+                    </select>
+                    <button type="submit" class="danger-button">
+                        Delete Stock
+                    </button>
+                </form>
+                <p id="delete-stock-message"></p>
+            </section>
+            <section>
+                <h2>Market Hours</h2>
+                <p>
+                    Change the market opening and closing times
+                </p>
+                <form id="market-hours-form">
+                    <label for="open-time">
+                        Market Open:
+                    </label>
+                    <input
+                        type="time"
+                        id="open-time"
+                        required
+                    >
+                    <label for="close-time">
+                        Market Close:
+                    </label>
+                    <input
+                        type="time"
+                        id="close-time"
+                        required
+                    >
+                    <button type="submit">
+                        Update Market Hours
+                    </button>
+                    <p>
+                        Market hours may be shortened by an administrator,
+                        but cannot extend beyond the permitted trading schedule.
+                    </p>
+                    <div id="manual-market-controls">
+                        <h3>Manual Market Control</h3>
+                        <p>
+                            Current Status:
+                            <span id="manual-market-status">
+                                Following Scheduled Hours
+                            </span>
+                        </p>
+                        <button
+                            type="button"
+                            id="close-market-now"
+                            class="danger-button"
+                        >
+                            Close Market Now
+                        </button>
+                        <button
+                            type="button"
+                            id="resume-scheduled-market"
+                            hidden
+                        >
+                            Resume Scheduled Market
+                        </button>
+                    </div>
+                </form>
+            </section>
+            <section>
+                <h2>Market Schedule</h2>
+                <p>
+                    Manage scheduled market closures and holidays.
+                    The market is automatically closed on weekends.
+                </p>
+                <form id="market-closure-form">
+                    <label for="closure-date">
+                        Closure Date:
+                    </label>
+                    <input
+                        type="date"
+                        id="closure-date"
+                        required
+                    >
+                    <label for="closure-reason">
+                        Reason:
+                    </label>
+                    <input
+                        type="text"
+                        id="closure-reason"
+                        placeholder="Example: Christmas Day"
+                        required
+                    >
+                    <button type="submit">
+                        Add Market Closure
+                    </button>
+                </form>
+                <h3>Scheduled Market Closure</h3>
+                <table id="market-closures-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Reason</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="market-closures-body">
+                    </tbody>
+                </table>
+            </section>
+        </main>
+        <script src="admin.js"></script>
+    </body>
+</html>

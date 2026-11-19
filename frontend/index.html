@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Stock Trading System</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+
+    <body>
+        <main>
+            <h1>Stock Trading System</h1>
+            <div class="account-container">
+                <section id="signin-section">
+                <h2>Sign In</h2>
+
+                <form id="signin-form">
+                    <label for="signin-username">Username:</label>
+                        <input
+                            type="text"
+                            id="signin-username"
+                            name="signin-username"
+                            required
+                        >
+
+                        <label for="signin-password">Password:</label>
+                        <input
+                            type="password"
+                            id="signin-password"
+                            name="signin-password"
+                            required
+                        >
+
+                        <button type="submit">Sign In</button>
+                        <button type="button" id="show-create-account">
+                            Create Account
+                        </button>
+                    </form>
+                </section>
+
+                <section id="create-account-section" class="hidden">
+                    <h2>Create Account</h2>
+
+                    <form id="create-account-form">
+                        <label for="name">Name:</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            required
+                        >
+
+                        <label for="username">Username:</label>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            required
+                        >
+
+                        <label for="email">Email Address:</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                        >
+
+                        <label for="password">Password:</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                        >
+
+                        <button type="submit">Create Account</button>
+                        <button type="button" id="cancel-create-account">
+                            Back to Sign In
+                        </button>
+                    </form>
+                </section>
+            </div>
+            
+        </main>
+        <script src="script.js"></script>
+    </body>
+</html>

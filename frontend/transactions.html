@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width", initial-scale="1.0">
+        <title>Transaction History | Stock Trading System</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <header>
+            <h1>Stock Trading System</h1>
+            <nav>
+                <a href="homepage.html">Market</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="transactions.html">Transactions</a>
+                <a href="cash.html">Cash Account</a>
+                <a href="index.html">Logout</a>
+                <a href="admin.html"
+                    id="admin-nav-link"
+                    hidden
+                >
+                    Admin Console
+                </a>
+            </nav>
+        </header>
+        <main>
+            <section class="transactions-section">
+                <h2>Transaction History</h2>
+                <p id="no-transactions-message">
+                    No transactions have been recorded yet.
+                </p>
+                <table id="transactions-table" class="hidden">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Details</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-body">
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    <script src="transactions.js"></script>
+    </body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width", initial-scale="1.0">
+        <title>Portfolio | Stock Trading System</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <header>
+            <h1>Stock Trading System</h1>
+            <nav>
+                <a href="homepage.html">Market</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="transactions.html">Transactions</a>
+                <a href="cash.html">Cash Account</a>
+                <a href="index.html">Logout</a>
+                <a href="admin.html"
+                    id="admin-nav-link"
+                    hidden
+                >
+                    Admin Console
+                </a>
+            </nav>
+        </header>
+        <main class="portfolio-main">
+            <section class="portfolio-summary">
+                <h2>Portfolio Overview</h2>
+                <div class="portfolio-stats">
+                    <div class="stat-card">
+                        <h3>Available Cash</h3>
+                        <strong id="portfolio-cash-balance">$0.00</strong>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Stock Value</h3>
+                        <strong id="portfolio-stock-value">$0.00</strong>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Unrealized Gain/Loss</h3>
+                        <div class="gain-loss-values">
+                            <strong id="portfolio-gain-loss">$0.00</strong>
+                            <strong id="portfolio-gain-loss-percent">(0.00%)</strong>
+                        </div>
+                    </div>
+                    <div class="stat-card total-value-card">
+                        <h3>Total Portfolio Value</h3>
+                        <strong id="portfolio-total-value">$0.00</strong>
+                    </div>
+                </div>
+            </section>
+            <section class="portfolio-section">
+                <h2>Current Holdings</h2>
+                <p id="no-holdings-message">
+                    You do not currently own any stocks.
+                </p>
+                <div class="table-container">
+                    <table id="portfolio-table" class="hidden">
+                        <thead>
+                            <tr>
+                                <th>Ticker</th>
+                                <th>Company</th>
+                                <th>Shares Owned</th>
+                                <th>Purchase Price</th>
+                                <th>Current Price</th>
+                                <th>Market Value</th>
+                                <th>Gain/Loss ($)</th>
+                                <th>Gain/Loss (%)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="portfolio-body">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <div id="order-confirmation-modal" class="order-modal hidden">
+            <div class="order-modal-content">
+                <h2>Order Submitted</h2>
+                <p id="order-confirmation-message"></p>
+                <div class="order-modal-buttons">
+                    <a href="transactions.html"
+                        class="order-modal-link">
+                        View Transactions
+                    </a>
+                    <button
+                        type="button"
+                        id="close-order-modal">
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+        <script src="portfolio.js"></script>
+    </body>
+</html>
