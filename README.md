@@ -24,6 +24,32 @@ The application simulates stock market operations, allowing users to manage acco
 **Deployment**
 - Amazon Web Services (AWS)
 
+## Application Screenshots
+
+### Homepage
+![Stock Trading System Homepage](screenshots/homepage.png)
+
+### Stock Price Charts
+![Historical Stock Price Charts](screenshots/history_chart.png)
+
+### Portfolio
+![User Portfolio](screenshots/portfolio.png)
+
+### Transaction History
+![Transaction History](screenshots/transaction_history.png)
+
+### Administrator Dashboard
+![Administrator Dashboard](screenshots/admin_dashboard.png)
+
+### Administrator Dashboard - Market Hours
+![Administrator Dashboard - Market Hours](screenshots/admin_market_hours.png)
+
+### Administrator Dashboard - Market Schedule
+![Administrator Dashboard - Market Schedule](screenshots/admin_market_schedule.png)
+
+
+---
+
 ## Application Features
 
 ### User Account Management
